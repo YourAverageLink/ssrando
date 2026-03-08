@@ -811,7 +811,7 @@ async fn server_loop() -> Result<(), i32> {
                 if bytes_received >= HEADER_SIZE {
                     let seq = u16::from_be_bytes(buffer[0..2].try_into().unwrap());
                     let msg_type = buffer[2];
-                    println!("recv command {}", msg_type);
+                    // println!("recv command {}", msg_type);
                     unsafe {
                         SOCK_STATUS.last_read_err = 0;
                     }
@@ -900,9 +900,12 @@ async fn server_loop() -> Result<(), i32> {
                             },
                             8 => {
                                 // GIVE_ITEM
-                                if bytes_received == HEADER_SIZE + 1 {
-                                    let item_id = buffer[HEADER_SIZE];
-                                    multiworld::try_place_item(item_id);
+                                if bytes_received == HEADER_SIZE + 3 {
+                                    let expected_slot = u16::from_be_bytes(
+                                        buffer[HEADER_SIZE..HEADER_SIZE + 2].try_into().unwrap(),
+                                    );
+                                    let item_id = buffer[HEADER_SIZE + 2];
+                                    multiworld::try_place_item(item_id, expected_slot);
                                     let stat = APStatusReport::new();
                                     let _ = top_fd
                                         .send_message_struct(sock, &stat, client_addr, seq)

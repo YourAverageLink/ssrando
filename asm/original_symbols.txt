@@ -69,6 +69,9 @@ main.dol:
     ARCHIPELAGO_EXPECTED_INDEX: 0x80956F28
     ARCHIPELAGO_ITEM_SLOTS: 0x80956F2A
     FRAME_COUNT: 0x80575798
+    EventManager__sInstance: 0x80575378
+    OSDisableInterrupts: 0x803a8d00
+    OSRestoreInterrupts: 0x803a8d40
     # --------------- ARC MANAGERS ----------------------------
     OARC_MANAGER: 0x80575280
     getModelDataFromOarc: 0x80069b30
@@ -230,6 +233,10 @@ main.dol:
     ActorBase__dtor: 0x8002c590
     ActorBase__getDistToPlayer: 0x8002d470
     ActorBase__getSquareDistToPlayer: 0x8002d4a0
+    ActorBase__kill: 0x8027D410
+    dAcObjBase_c__create: 0x8002E630
+    ActorReference__unlink: 0x802E2830
+    ActorReference__link: 0x802E27D0
 d_a_shop_sampleNP.rel:
     SHOP_ITEMS: 0x6D8C
 d_a_obj_time_boatNP.rel:

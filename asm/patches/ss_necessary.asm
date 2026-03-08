@@ -504,6 +504,7 @@ blr
 .int 0x802e15e0
 .int RandoActorGlue_destroy
 
+; E3 title (unused actor, id: 1)
 .org 0x80541860
 .int 0x802e17a0
 .int RandoActorGlue_update
