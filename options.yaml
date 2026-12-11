@@ -1081,26 +1081,28 @@
 - name: Random Starting Spawn
   command: random-start-entrance
   type: singlechoice
-  bits: 2
+  bits: 3
   choices:
     - Vanilla
     - Bird Statues
+    - Major Sky & Surface
     - Any Surface Region
     - Any
   default: Vanilla
-  help: "Determines where you will spawn you start the game.
-        **Vanilla**: You will spawn in Link's bedroom.
-        **Bird Statues**: You will spawn at a random Bird Statue or Link's bedroom.
-        **Any Surface Region**: You will spawn at any valid surface entrance or Link's bedroom.
+  help: "Determines where you will spawn when you start the game.
+        **Vanilla**: You will spawn in Link's room.
+        **Bird Statues**: You will spawn at a valid Surface Bird Statue or Link's room.
+        **Major Sky & Surface**: You will spawn at a valid Surface Bird Statue or a small, distributed set of major Sky landmarks and Skyloft sub-areas.
+        **Any Surface Region**: You will spawn at any valid Surface entrance or Link's room.
         **Any**: You will spawn at any valid entrance.
-        **TIP**: You can ask Fi to warp you back to the starting point."
+        **TIP**: You can always ask Fi to warp you back to your spawn point."
   ui: option_random_start_entrance
 - name: Limit Starting Location
   command: limit-start-entrance
   type: boolean
   default: false
-  help: "If enabled, you will only start at a location in a region unlocked by the tablets you start with.
-        E.g. Starting with Ruby Tablet and Amber Tablet will mean you cannot start in Faron."
+  help: "If enabled, your spawn cannot be in a region belonging to a tablet that you do not start with.
+        E.g. Starting without Emerald Tablet will mean you cannot spawn in Faron or Lake Floria."
   ui: option_limit_start_entrance
 - name: Treasuresanity in Silent Realms
   command: treasuresanity-in-silent-realms

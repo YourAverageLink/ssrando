@@ -58,6 +58,7 @@ Skyloft - Knight Academy - Upper Right Door Entrance:
 
 Skyloft - Knight Academy - Upper Left Door Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F001r
   room: 0
@@ -259,6 +260,7 @@ Skyloft - Sparring Hall Right Door Exit:
 
 Goddess Statue - Entrance:
   type: entrance
+  # subtype: major-sky-entrance    # Replace outside one with this once pedestal bug is fixed
   province: The Sky
   stage: F008r
   room: 0
@@ -275,6 +277,7 @@ Goddess Statue - Exit:
 
 Goddess Statue Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F000
   room: 0
@@ -303,6 +306,7 @@ Waterfall Cave - Upper Entrance:
 
 Waterfall Cave - Lower Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: D000
   room: 0
@@ -572,6 +576,7 @@ Skyloft - Exit to Sky Keep:
 
 Orielle and Parrow's House - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F005r
   room: 0
@@ -843,6 +848,7 @@ Batreaux's House Exit:
 
 Gondo's House - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F015r
   room: 0
@@ -913,6 +919,7 @@ Rupin's House Exit:
 
 Piper's House - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F007r
   room: 0
@@ -978,6 +985,7 @@ Sky - Entrance from Skyloft:
 
 Bamboo Island - Inside - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F019r
   room: 0
@@ -1032,6 +1040,7 @@ Sky - Beedle's Island - Beedle's Ship Exit:
 
 Sky - Eldin Pillar - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   statue-name: Volcano Entry
   stage: F020
@@ -1123,6 +1132,7 @@ Lumpy Pumpkin Building - Main Right Door Entrance:
 
 Lumpy Pumpkin Building - Main Left Door Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F011r
   room: 0
@@ -1214,6 +1224,7 @@ Lumpy Pumpkin - Back Door Exit:
 
 Sky - Faron Pillar - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   statue-name: Sealed Grounds
   stage: F020
@@ -1431,6 +1442,7 @@ Sky - Lanayru Pillar - Lanayru Gorge Statue Dive:
 
 Sky - Lanayru Pillar - Entrance:
   type: entrance
+  subtype: major-sky-entrance
   province: The Sky
   stage: F020
   room: 0

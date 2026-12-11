@@ -11548,6 +11548,7 @@ entrances:
     short_name: Skyloft - Knight Academy - Upper Right Door Entrance
   \Skyloft\Upper Skyloft\Knight Academy\Upper Left Door Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F001r
     allowed_time_of_day: 3
@@ -11608,6 +11609,7 @@ entrances:
     short_name: Goddess Statue - Entrance
   \Skyloft\Upper Skyloft\Goddess Statue Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F000
     allowed_time_of_day: 3
@@ -11620,6 +11622,7 @@ entrances:
     short_name: Waterfall Cave - Upper Entrance
   \Skyloft\Central Skyloft\Waterfall Cave\Lower Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: D000
     allowed_time_of_day: 3
@@ -11711,6 +11714,7 @@ entrances:
     short_name: Skyloft - Entrance from Sky Keep
   \Skyloft\Central Skyloft\Orielle and Parrow's House\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F005r
     allowed_time_of_day: 3
@@ -11795,6 +11799,7 @@ entrances:
     short_name: Batreaux's House Entrance
   \Skyloft\Skyloft Village\Gondo's House\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F015r
     allowed_time_of_day: 3
@@ -11819,6 +11824,7 @@ entrances:
     short_name: Rupin's House Entrance
   \Skyloft\Central Skyloft\Piper's House\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F007r
     allowed_time_of_day: 3
@@ -11843,6 +11849,7 @@ entrances:
     short_name: Sky - Entrance from Skyloft
   \Sky\North East\Bamboo Island\Inside\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F019r
     allowed_time_of_day: 1
@@ -11861,6 +11868,7 @@ entrances:
     short_name: Sky - Beedle's Island - Beedle's Ship Entrance
   \Sky\North East\Eldin Pillar\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F020
     allowed_time_of_day: 1
@@ -11873,6 +11881,7 @@ entrances:
     short_name: Lumpy Pumpkin Building - Main Right Door Entrance
   \Sky\South East\Lumpy Pumpkin\Lumpy Pumpkin Building\Main Left Door Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F011r
     allowed_time_of_day: 3
@@ -11903,12 +11912,14 @@ entrances:
     short_name: Lumpy Pumpkin - Back Door Entrance
   \Sky\South East\Faron Pillar\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F020
     allowed_time_of_day: 1
     short_name: Sky - Faron Pillar - Entrance
   \Sky\South West\Lanayru Pillar\Entrance:
     type: entrance
+    subtype: major-sky-entrance
     province: The Sky
     stage: F020
     allowed_time_of_day: 1

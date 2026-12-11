@@ -809,6 +809,12 @@ class Rando:
                             and values["subtype"] == "bird-statue-entrance"
                         )
                         or (
+                            ser == "Major Sky & Surface"
+                            and values.get("subtype", False)
+                            and values["subtype"]
+                            in ["major-sky-entrance", "bird-statue-entrance"]
+                        )
+                        or (
                             ser == "Any Surface Region"
                             and values.get("province") in TABLET_TO_PROVINCE.values()
                         )
@@ -825,7 +831,7 @@ class Rando:
         )
 
         weights = None
-        if ser == "Any Surface Region" or ser == "Any":
+        if ser in ["Any", "Any Surface Region", "Major Sky & Surface"]:
             # If we're not restricted to Bird Statues, weight entrances by inverse
             # number of eligible entrances in that region to penalize overly
             # entrance-dense regions like Skyloft
