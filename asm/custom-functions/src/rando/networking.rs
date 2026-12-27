@@ -546,6 +546,63 @@ impl TopFd {
         }
     }
 
+    async fn send_message_struct<T: Sized>(
+        &self,
+        socket: c_int,
+        message: &T,
+        destaddr: Option<IpV4DestAddr>,
+        seq_value: u16,
+    ) -> Result<i32, i32> {
+        #[repr(C, align(0x20))]
+        #[derive(Default, Debug, Clone, Copy)]
+        struct SocketSendToParams {
+            socket:       c_int,
+            flags:        u32,
+            has_destaddr: u32,
+            destaddr:     [u8; 28],
+        }
+        let params = SocketSendToParams {
+            socket,
+            flags: 0,
+            has_destaddr: destaddr.is_some().into(),
+            destaddr: destaddr.map(|a| a.to_array_28()).unwrap_or_default(),
+        };
+        let mut message_buf = AlignedBuf {
+            buf: [0u8; SEND_BUFFER_SIZE],
+        };
+
+        let msg_len = size_of::<T>();
+
+        message_buf.buf[0] = (seq_value >> 8) as u8;
+        message_buf.buf[1] = seq_value as u8;
+
+        unsafe {
+            copy_nonoverlapping(
+                message as *const T as *const u8,
+                message_buf.buf.as_mut_ptr().add(2),
+                msg_len.min(message_buf.len() - 2),
+            );
+        }
+        let mut ioctlv = AlignedBuf {
+            buf: [
+                message_buf.buf.as_ptr() as u32,
+                (msg_len + 2).min(message_buf.len()) as u32,
+                &params as *const SocketSendToParams as u32,
+                size_of_val(&params) as u32,
+            ],
+        };
+        // println!("sending our response: {:?}", message_buf.buf);
+        let result = IosIoctlvFut {
+            fd:      self.fd,
+            command: 13, // IOCTL_SO_SEND
+            in_cnt:  2,
+            out_cnt: 0,
+            ioctlv:  ioctlv.as_mut_ptr() as *mut _,
+        }
+        .await;
+        map_standard_result(result)
+    }
+
     async fn send_message(
         &self,
         socket: c_int,
@@ -754,7 +811,7 @@ async fn server_loop() -> Result<(), i32> {
                 if bytes_received >= HEADER_SIZE {
                     let seq = u16::from_be_bytes(buffer[0..2].try_into().unwrap());
                     let msg_type = buffer[2];
-                    println!("recv command {}", msg_type);
+                    // println!("recv command {}", msg_type);
                     unsafe {
                         SOCK_STATUS.last_read_err = 0;
                     }
@@ -837,34 +894,21 @@ async fn server_loop() -> Result<(), i32> {
                             7 => {
                                 // REQ_STATUS
                                 let stat = APStatusReport::new();
-                                let mut stat_buf = [0u8; core::mem::size_of::<APStatusReport>()];
-                                unsafe {
-                                    core::ptr::copy_nonoverlapping(
-                                        &stat as *const APStatusReport as *const u8,
-                                        stat_buf.as_mut_ptr(),
-                                        stat_buf.len(),
-                                    );
-                                }
-                                let _ =
-                                    top_fd.send_message(sock, &stat_buf, client_addr, seq).await;
+                                let _ = top_fd
+                                    .send_message_struct(sock, &stat, client_addr, seq)
+                                    .await;
                             },
                             8 => {
                                 // GIVE_ITEM
-                                if bytes_received == HEADER_SIZE + 1 {
-                                    let item_id = buffer[HEADER_SIZE];
-                                    multiworld::try_place_item(item_id);
+                                if bytes_received == HEADER_SIZE + 3 {
+                                    let expected_slot = u16::from_be_bytes(
+                                        buffer[HEADER_SIZE..HEADER_SIZE + 2].try_into().unwrap(),
+                                    );
+                                    let item_id = buffer[HEADER_SIZE + 2];
+                                    multiworld::try_place_item(item_id, expected_slot);
                                     let stat = APStatusReport::new();
-                                    let mut stat_buf =
-                                        [0u8; core::mem::size_of::<APStatusReport>()];
-                                    unsafe {
-                                        core::ptr::copy_nonoverlapping(
-                                            &stat as *const APStatusReport as *const u8,
-                                            stat_buf.as_mut_ptr(),
-                                            stat_buf.len(),
-                                        );
-                                    }
                                     let _ = top_fd
-                                        .send_message(sock, &stat_buf, client_addr, seq)
+                                        .send_message_struct(sock, &stat, client_addr, seq)
                                         .await;
                                 }
                             },

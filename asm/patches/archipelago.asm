@@ -5,12 +5,6 @@
 .org 0x800b9270
 b add_more_colors
 
-; .org 0x802569c8 ; end of AcItem::addToGetQueue
-; b increment_item_queue
-
-.org 0x80256a4c ; end of AcItem::removeFromGetQueue
-b decrement_item_queue
-
 .close
 
 .open "d_a_b_lastbossNP.rel"

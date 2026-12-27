@@ -265,7 +265,9 @@ fn play_item_sound(id: u16) {
 
 #[repr(C)]
 pub struct Item {
-    pad:                               [u8; 0xD2C],
+    _pad:                              [u8; 0xB0C],
+    pub actor_event_flags:             u32,
+    pad:                               [u8; 0xD2C - 0xB10],
     pub frames_in_air:                 u32,
     pad2:                              u32,
     pub show_no_model_and_other_flags: u32,

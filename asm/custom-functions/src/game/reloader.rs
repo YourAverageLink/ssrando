@@ -1,6 +1,6 @@
 #![allow(non_snake_case)]
 
-use core::ptr::addr_of_mut;
+use core::{ffi::c_void, ptr::addr_of_mut};
 
 #[repr(C)]
 pub struct SpawnStruct {

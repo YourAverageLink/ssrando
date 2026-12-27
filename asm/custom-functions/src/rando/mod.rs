@@ -31,8 +31,8 @@ use crate::{
     system::{button::*, math::*},
 };
 
-mod custom_actor;
-mod item_arc_loader;
+pub mod custom_actor;
+pub mod item_arc_loader;
 
 #[link_section = "data"]
 static mut IS_FILE_START: bool = false;
@@ -449,6 +449,16 @@ extern "C" fn give_item_with_sceneflag(
     item::set_bottle_pouch_slot(u32::MAX);
     item::set_number_of_items(0);
     return item;
+}
+
+pub fn give_item_with_type(item_id: u16, subtype: u8) -> *mut Item {
+    item::set_bottle_pouch_slot(u32::MAX);
+    item::set_number_of_items(0);
+    // subtype 4 means no textbox
+    let item_params = item::setup_item_params(item_id.into(), subtype as u32, 0, 0xFF, 1, 0xFF);
+    return item::spawn_item(u32::MAX, item_params, 0, 0, 0, u32::MAX, 1);
+    // no need to reset pouch slot and number of items since they were already
+    // set to their default values
 }
 
 #[repr(C)]
